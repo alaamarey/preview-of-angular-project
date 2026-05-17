@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YallaShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 2.5rem 1.5rem;
+            color: #1a2c3e;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Banner Style */
+        .header-banner {
+            background: linear-gradient(135deg, #0E4A62, #1F6E8C);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(14, 74, 98, 0.15);
+        }
+
+        .header-banner h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Project Links & Resources Bar */
+        .links-bar {
+            background: white;
+            border: 1px solid #e9edf2;
+            border-radius: 1.25rem;
+            padding: 1.25rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .links-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #0E4A62;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .link-item strong {
+            color: #4a5568;
+        }
+
+        .link-item a {
+            color: #1F6E8C;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .link-item a:hover {
+            color: #0E4A62;
+            text-decoration: underline;
+        }
+
+        /* Test Accounts Section */
+        .accounts-box {
+            background: #f0f7f9;
+            border-left: 5px solid #1F6E8C;
+            border-radius: 1rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 12px rgba(31, 110, 140, 0.05);
+        }
+
+        .accounts-box h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: #0E4A62;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .account-card {
+            background: white;
+            padding: 1rem 1.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .account-role {
+            font-weight: 700;
+            color: #1F6E8C;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 0.25rem;
+        }
+
+        .account-details {
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .account-details code {
+            background: #f1f5f9;
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #1a2c3e;
+        }
+
+        /* Standard Card Style */
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.04);
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #e9edf2;
+        }
+
+        .card-header {
+            border-bottom: 2px solid #e6edf4;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #0E4A62;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .overview-text {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: #4a5568;
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 1rem;
+            border: 1px solid #e9edf2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            background: white;
+        }
+
+        th {
+            background-color: #eef3fc;
+            text-align: left;
+            padding: 14px 16px;
+            font-weight: 600;
+            color: #1a4b64;
+            border-bottom: 2px solid #dce5ed;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e9edf2;
+            vertical-align: top;
+            color: #334155;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        /* Frontend Developers Section */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .dev-card {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.01);
+        }
+
+        .dev-header {
+            background: #f0f4fa;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .dev-header h3 {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #1F6E8C;
+        }
+
+        .dev-body {
+            padding: 1.5rem;
+            font-size: 0.95rem;
+            color: #4a5568;
+        }
+
+        /* Section Sub-headings */
+        .section-sub-title {
+            font-size: 1.2rem;
+            color: #1F6E8C;
+            margin: 2rem 0 0.75rem 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Shared Cross-Cutting Note */
+        .info-note {
+            background: #eef2fa;
+            border-left: 4px solid #1F6E8C;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            font-size: 0.95rem;
+            margin-top: 1.5rem;
+            color: #1a4b64;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6c8da3;
+            margin-top: 4rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e9edf2;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header-banner {
+                padding: 1.5rem;
+            }
+
+            .card {
+                padding: 1.25rem;
+            }
+
+            .links-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER BANNER -->
+        <div class="header-banner">
+            <h1>YallaShop · Full‑Stack E‑Commerce</h1>
+            <p>Project Architecture, Team Divisions & Environment Workspace Documentation</p>
+        </div>
+
+        <!-- LINKS & RESOURCES -->
+        <div class="links-bar">
+            <div class="links-title"><i class="fas fa-link"></i> Resources:</div>
+            <div class="link-item">
+                <strong>Source Code:</strong>
+                <a href="https://github.com/alaamarey/childStore.git"
+                    target="_blank">https://github.com/alaamarey/childStore.git</a>
+            </div>
+            <div class="link-item">
+                <strong>API Swagger:</strong>
+                <a href="http://ecommercepro.runasp.net/swagger/index.html"
+                    target="_blank">http://ecommercepro.runasp.net/swagger/index.html</a>
+            </div>
+        </div>
+
+        <!-- TEST ACCOUNTS DATA -->
+        <div class="accounts-box">
+            <h3><i class="fas fa-user-shield"></i> Configured Authentication Test Accounts</h3>
+            <div class="accounts-grid">
+                <div class="account-card">
+                    <div class="account-role">Admin</div>
+                    <div class="account-details">
+                        Email: <code>sarasamir9202@gmail.com</code><br>
+                        Password: <code>Sara@789!</code>
+                    </div>
+                </div>
+                <div class="account-card">
+                    <div class="account-role">Seller</div>
+                    <div class="account-details">
+                        Email: <code>mariam.seller@gmail.com</code><br>
+                        Password: <code>Mariam@2026</code>
+                    </div>
+                </div>
+                <div class="account-card">
+                    <div class="account-role">User</div>
+                    <div class="account-details">
+                        Email: <code>may@gmail.com</code><br>
+                        Password: <em style="color:#a0aec0; font-size: 0.85rem;">Default System Access</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ARCHITECTURE OVERVIEW -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-layer-group"></i> 1. Technical Architecture Overview</h2>
+            </div>
+            <div class="overview-text">
+                <strong>Supported Target Client Roles:</strong> Customer, Seller, Admin.<br>
+                <strong>Core Ecosystem Stack:</strong> Angular (standalone components, reactive system), ASP.NET Core
+                Web API (area-based routing, Repository design pattern), SQL Server + EF Core (Code-First migration
+                strategy), and integrated Stripe + Cash on Delivery payment gateways.
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="25%">Layer</th>
+                            <th width="30%">Technology / Pattern</th>
+                            <th>Implementation Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Frontend</strong></td>
+                            <td>Angular 21</td>
+                            <td>Built using decoupled Standalone Components, Reactive Forms layout with strict
+                                validation systems, client token caching inside localStorage, and Route-level Lazy
+                                Loading.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backend API</strong></td>
+                            <td>ASP.NET Core Web API</td>
+                            <td>Employs structural Area-based modular routing logic, robust loosely-coupled Repository
+                                Patterns, and optimized resource model transformation layers via AutoMapper.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Database Layer</strong></td>
+                            <td>SQL Server / EF Core</td>
+                            <td>Code-First architectural database schema migrations, native identity system security
+                                mappings, and persistent relational definitions.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FRONTEND MODULES DIVISION -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-desktop"></i> 2. Frontend Layout & Client-Side Responsibilities</h2>
+            </div>
+            <div class="grid-3">
+                <div class="dev-card">
+                    <div class="dev-header">
+                        <h3>Aya</h3>
+                    </div>
+                    <div class="dev-body">
+                        <strong>Modules Cover: Login · Register · Profile · Cart · Payment</strong><br><br>
+                        Engineered robust reactive form structures mapping explicit client input validations. Syncs JWT
+                        state tokens securely in local storage. Profile views present a clean 4-tab dashboard interface
+                        tracking Personal Information, Address Book details, and Dynamic Password Modifications.
+                        Wishlist components support snappy asynchronous addition/removal states with per-item loading
+                        icons and status verification modals. Cart features accurate quantity step parameters alongside
+                        multi-step Stripe Checkout forms and cash processing routes.
+                    </div>
+                </div>
+                <div class="dev-card">
+                    <div class="dev-header">
+                        <h3>Alaa</h3>
+                    </div>
+                    <div class="dev-body">
+                        <strong>Modules Cover: Seller Dashboard · Product Operations · Categories</strong><br><br>
+                        Exposes catalog tables complete with categorical tab indexes, context search filters, dynamic
+                        item sorting routines, and custom price scale filters gated strictly under identity routes. The
+                        dedicated Seller Workspace filters information exclusively matching active ownership constraints
+                        (<code>SellerId == CurrentUser.Id</code>) mapping clean business performance statistics (Total
+                        Count, Active Listings, Promotional Inventories).
+                    </div>
+                </div>
+                <div class="dev-card">
+                    <div class="dev-header">
+                        <h3>Sara</h3>
+                    </div>
+                    <div class="dev-body">
+                        <strong>Modules Cover: Enterprise Administrative Portal</strong><br><br>
+                        Structured around an executive administration dashboard layout exposing 6 critical data views:
+                        Identity Tracking (Systemic User lock/unlock toggles), Product Controls (Full dataset mutations
+                        featuring dynamic multipart file stream image uploads), Category Management (Relational impact
+                        warnings prior to structural deletion changes), Order Manifest Records, and high-performance
+                        business aggregation charts.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BACKEND DIVISION tables -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-code"></i> 3. Backend Service Segregation & Core API Definitions</h2>
+            </div>
+
+            <!-- Sara Section -->
+            <div class="section-sub-title"><i class="fas fa-id-card"></i> Section A: Sara – Identity, User Services &
+                Enterprise Admin Engine</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="25%">Module / Area</th>
+                            <th width="35%">Controllers / Underlying Files</th>
+                            <th>Functional Responsibilities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Auth Accounts</strong></td>
+                            <td><code>AccountsController</code>, <code>AuthService</code>, <code>TokenService</code>,
+                                <code>EmailSender</code>
+                            </td>
+                            <td>Handles Registration, Login sequences, cryptographic token signing arrays, and core
+                                identity UserManager processes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profile Management</strong></td>
+                            <td><code>ProfilesController</code>, Update DTO Request Models</td>
+                            <td>Processes secure user profiles; password modifications are routed via
+                                <code>UserManager.ChangePasswordAsync</code>.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wishlist Engine</strong></td>
+                            <td><code>WishlistsController</code>, <code>Wishlist</code> Domain Model,
+                                <code>IRepository&lt;Wishlist&gt;</code>
+                            </td>
+                            <td>Exposes standard multi-verb endpoints mapping customer wishlist interactions. Entire
+                                domain explicitly locked beneath auth verification filters.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>System Models Context</strong></td>
+                            <td><code>ApplicationUser</code>, <code>UserOTP</code>, <code>JwtSettings</code>,
+                                <code>SD</code> System Constants
+                            </td>
+                            <td>Platform wide structural core models, identity entity configurations, configurations
+                                metrics, and global database constant parameters.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Admin Product Services</strong></td>
+                            <td><code>Admin/ProductsController</code>, <code>ProductRepository</code></td>
+                            <td>Full CRUD pipeline; processes un-tracked rapid query records alongside robust multi-part
+                                web document streaming protocols to host local imagery assets.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Administrative Category</strong></td>
+                            <td><code>Admin/CategoriesController</code>, <code>Category</code> entity context</td>
+                            <td>Dynamic persistence patterns. Implements data optimization blocks to drop looping cycles
+                                alongside relational item impact indicators.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Admin Order Manager</strong></td>
+                            <td><code>Admin/OrdersController</code>, <code>UpdateOrderStatusRequest</code></td>
+                            <td>Exposes high-level tracking capabilities mapping the platform transaction register
+                                protected under strict administrative token scopes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>User System Auditing</strong></td>
+                            <td><code>Admin/UsersController</code></td>
+                            <td>Ensures platform health management monitoring. Eliminates accidental account dropouts by
+                                enforcing a strict non-deletion account locking framework.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Statistics Aggregator</strong></td>
+                            <td><code>Admin/StatisticsController</code></td>
+                            <td>Assembles data metrics regarding categorical inventory weight balances, total turnover
+                                trends, and distribution analytics.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Customer Ordering</strong></td>
+                            <td><code>OrderController</code>, <code>IOrderItemRepository</code></td>
+                            <td>Converts active checkout payloads into secure system transaction invoices, tracking
+                                history pipelines, and managing payments.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Checkout Pipeline</strong></td>
+                            <td><code>CheckoutsController</code>, <code>StripeSettings</code></td>
+                            <td>Verifies inventory availability data thresholds, manages active Stripe intent records,
+                                and wipes transaction vectors upon payment confirmations.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Aya Section -->
+            <div class="section-sub-title"><i class="fas fa-shopping-cart"></i> Section B: Aya – Consumer Catalogs, Live
+                Carts & Vendor Environments</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="25%">Module / Area</th>
+                            <th width="35%">Controllers / Underlying Files</th>
+                            <th>Functional Responsibilities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Consumer Catalog</strong></td>
+                            <td><code>ValuesController</code> (Customer Area), Catalog query requests</td>
+                            <td>Serves performant server-side paginated arrays sorting matching explicit query criteria
+                                (price index metrics, context keywords, matching category labels).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Live Cart Engine</strong></td>
+                            <td><code>CartsController</code>, <code>Cart</code> domain specifications,
+                                <code>IRepository&lt;Cart&gt;</code>
+                            </td>
+                            <td>Maintains active structural consumer checkout metrics while routing real-time state
+                                broadcasts across frontend validation variables.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vendor Products</strong></td>
+                            <td><code>Seller/ProductsController</code>, <code>SellerService</code></td>
+                            <td>Parallels robust administration controls while securing isolation protocols to screen
+                                data entries according to verified vendor scopes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- CROSS CUTTING NOTE -->
+            <div class="info-note">
+                <i class="fas fa-info-circle"></i> <strong>Shared Cross-Cutting Infrastructure Note:</strong>
+                Global application access rules are defined within system constants (<code>CustomerRole</code>,
+                <code>SellerRole</code>, <code>AdminRole</code>, <code>SuperAdminRole</code>). All JWT authorization
+                parsing logic evaluates these matching entity definitions. Product tables record traceable metadata
+                capturing audit logs.
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            ShopBag Development Workspace Portfolio Documentation © 2026
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
